@@ -28,18 +28,6 @@ package com.unhurdle.spectrum
       return IconPrefix.SPECTRUM_UI_ICON + type;
     }
 
-    override public function set width(value:Number):void
-    {
-      super.width = value;
-      setSvgSize("width", value);
-    }
-
-    override public function set height(value:Number):void
-    {
-      super.height = value;
-      setSvgSize("height", value);
-    }
-
     private var _size:String;
 
     public function get size():String
@@ -137,29 +125,22 @@ package com.unhurdle.spectrum
      */
     COMPILE::JS
     override protected function createElement():WrappedHTMLElement{
-      var elem:WrappedHTMLElement = super.createElement();
-      elem.className = "icon";
+      var elem:SVGElement = newIconSVG("");
+      element = elem as WrappedHTMLElement;
+      svgElem = elem;
+      elem.setAttribute("class", IconInclude.getSelector());
       elem.setAttribute('slot','icon');
       if(selector){
         createIcon();
       }
-      return elem;
+      return element;
     }
     private var svgElem:SVGElement;
     private function createIcon():void
     {
-      //var svg:SVGElement = document.getElementById(selector.substring(1)) as SVGElement;
-      // if(!svg){
-      //   return;
-      // }
-      if(svgElem){
-        COMPILE::JS{
-          element.removeChild(svgElem);
-        }
+      if(!svgElem){
+        svgElem = element as SVGElement;
       }
-
-      svgElem = newIconSVG("");
-      svgElem.className = IconInclude.getSelector();
       var viewBox:String = '';
       if(selector.includes("icon-18")) {
         viewBox = '0 0 36 36'
@@ -167,25 +148,9 @@ package com.unhurdle.spectrum
         viewBox = '0 0 48 48';
       }
       svgElem.setAttribute("viewBox", viewBox);
-      // for(var i:int=0;i<svg.children.length;i++){
-      //   svgElem.appendChild(svg.children[i].cloneNode(true));
-      // }
-
       COMPILE::JS{
-        element.appendChild(svgElem);
         var path:String = svgLookup.getSvg(_selector);
-        if(path) { svgElem.innerHTML = path }
-      }
-      setSvgSize("width", explicitWidth);
-      setSvgSize("height", explicitHeight);
-    }
-
-    private function setSvgSize(dimension:String, value:Number):void
-    {
-      COMPILE::JS{
-        if(svgElem && !isNaN(value)){
-          svgElem.style[dimension] = value + "px";
-        }
+        svgElem.innerHTML = path || '';
       }
     }
 
