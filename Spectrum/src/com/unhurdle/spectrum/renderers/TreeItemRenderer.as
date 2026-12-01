@@ -92,12 +92,7 @@ package com.unhurdle.spectrum.renderers
       treeListData.isOpen = _isOpen;
     }
     protected function setChevronStyle():void{
-      chevronRightIcon.style = {"margin-right": "20px","margin-bottom": "0px"};
-      if(isOpen){
-          chevronRightIcon.setStyle("padding-bottom", "0px");
-        } else {
-          chevronRightIcon.setStyle("padding-bottom", "15px");
-        }
+      chevronRightIcon.style = {"margin-right": "20px","margin-bottom": "-20px","padding-bottom": "0px"};
     }
     protected function setIsOpen(value:Boolean):void
     {
