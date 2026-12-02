@@ -211,11 +211,11 @@ package com.unhurdle.spectrum
 			var bottomSpace:Number = screenHeight - ptY - 7;
 			var avaliableSpace:Number;
 			if(topSpace > bottomSpace){
-        if(ptY -  h > 0){
-					ptY -= h + 10;
-				} else {
-					ptY = 5;
-				}
+       if(ptY -  h > 0){
+        ptY -= h + 20;
+      } else {
+        ptY = 5;
+      }
 				popover.position = "top";
 				avaliableSpace = topSpace;
 			} else {
