@@ -61,7 +61,7 @@ package com.unhurdle.spectrum
         var type:String;
         if(value){
           type = IconType.CHEVRON_DOWN_MEDIUM;
-          headerIcon.style = {"padding-top": "2px"};
+          headerIcon.style = {"padding-top": "2px","top": "18px"};
         } else {
           type = IconType.CHEVRON_RIGHT_MEDIUM;
           headerIcon.style = {"padding-top": "0px"};
