@@ -71,6 +71,8 @@ package com.unhurdle.spectrum
 			var type:String = IconType.CHEVRON_DOWN_MEDIUM;
 			icon = new Icon(Icon.getCSSTypeSelector(type));
 			icon.className = appendSelector("-icon");
+			icon.setStyle("position","relative");
+			icon.setStyle("top","6px");
 			icon.setStyle("right","-8px");
 			// icon.className = appendSelector("-icon");
 			div.addElement(icon);
