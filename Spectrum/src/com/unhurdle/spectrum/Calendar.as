@@ -176,7 +176,8 @@ package com.unhurdle.spectrum
         
         private function updateDisplay():void
         {
-            title.text = datePickerModel.monthNames[displayedMonth] + " " + String(displayedYear);
+            var monthName:String = datePickerModel.monthNames[displayedMonth];
+            title.text = monthName.substr(0, 3) + " " + String(displayedYear);
             setDates();
         }
         
@@ -230,24 +231,29 @@ package com.unhurdle.spectrum
             var body:FlexContainer = new FlexContainer();
             body.className = appendSelector("-body");
             body.setAttribute("role","grid");
+            body.setAttribute("style","width: 192px;");
             // body.tabIndex = 0;
 
             table = new FlexContainer();
             table.vertical = true;
             table.className = appendSelector("-table");
             table.setAttribute("role","presentation");
+            table.setAttribute("style","width: 192px;");
 
             var daysOfTheWeekHeader:FlexContainer = new FlexContainer();
             daysOfTheWeekHeader.setAttribute("role","presentation");
+            daysOfTheWeekHeader.setAttribute("style","width: 192px;");
 
             var daysOfTheWeek:FlexContainer = new FlexContainer()
             daysOfTheWeek.setAttribute("role","row");
+            daysOfTheWeek.setAttribute("style","width: 192px; display: flex; white-space: nowrap;");
 
             for(var i:int = 0 ; i <7; i++){
                 var dayOfWeek:FlexContainer = new FlexContainer(); 
                 dayOfWeek.className = appendSelector("-tableCell"); 
                 dayOfWeek.setAttribute("role","columnheader");
                 dayOfWeek.setAttribute("scope","col");
+                dayOfWeek.setAttribute("style","width: 14.285714%; flex: 0 0 14.285714%; text-align: center;");
 
                 var d:TextNode = new TextNode('abbr');  
                 d.className = appendSelector("-dayOfWeek");
@@ -268,32 +274,36 @@ package com.unhurdle.spectrum
         COMPILE::JS
         override protected function createElement():WrappedHTMLElement{
             super.createElement();
-            var styleStr:String = "z-index:1; padding: 4px;"; // TODO check the width
+            var styleStr:String = "z-index:1; padding: 4px; width: 200px;";
             setAttribute("style",styleStr);
 
             var header:Div = new Div();
             header.className = appendSelector("-header");
+            header.setAttribute("style","width: 192px; display: flex; align-items: center; justify-content: center; gap: 2px;");
             
             title = new TextNode('div');   
             title.className = appendSelector("-title");
             title.setAttribute("role","heading");
-            header.element.appendChild(title.element);
+            title.setAttribute("style","flex: 0 0 auto; margin: 0 2px;");
     
             prev = new ActionButton();
             prev.quiet = true;
             prev.className = appendSelector("-prevMonth");
             prev.element.title = "Previous";
+            prev.setAttribute("style","position: relative; left: auto; right: auto; flex: 0 0 auto;");
             prev.addEventListener("click",prevMonthClickHandler);
             var type:String = "ChevronLeftLarge";
             var prevIcon:Icon = generateIcon(type);
             prevIcon.type = type;
             prev.addElement(prevIcon);
             header.addElement(prev);
+            header.element.appendChild(title.element);
 
             next = new ActionButton();
             next.quiet = true;
             next.className = appendSelector("-nextMonth");
             next.element.title = "Next";
+            next.setAttribute("style","position: relative; left: auto; right: auto; flex: 0 0 auto;");
             next.addEventListener("click",nextMonthClickHandler);
             type = "ChevronRightLarge";
             var nextIcon:Icon = generateIcon(type);
@@ -316,10 +326,14 @@ package com.unhurdle.spectrum
             }
             calenderBody = new org.apache.royale.html.elements.Tbody();
             calenderBody.setAttribute("role","presentation");
+            calenderBody.element.style.width = "192px";
+            calenderBody.element.style.display = "table-row-group";
+            calenderBody.element.style.marginLeft = "0";
             var l:int = 0;
             for (var k:int = 0; k<6;k++,l--){
                 var calenderRow:FlexContainer = new FlexContainer();
                 calenderRow.setAttribute("role","row");
+                calenderRow.setAttribute("style","width: 192px; display: flex; white-space: nowrap;");
                 var addRow:Boolean = true;
                for(var j:int = 0; j<7; j++,l++){
                     var cell:FlexContainer = new FlexContainer();  
@@ -327,6 +341,7 @@ package com.unhurdle.spectrum
                     cell.className = appendSelector("-tableCell");
                     //TODO is this correct?
                     // cell.tabIndex = -1;
+                    cell.setAttribute("style","width: 14.285714%; flex: 0 0 14.285714%; text-align: center;");
                     var span:CalendarDay = new CalendarDay();
                     if(j == 0){
                         span.firstInWeek = true;
