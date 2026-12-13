@@ -34,7 +34,7 @@ package com.unhurdle.spectrum
       return ActionButtonInclude.getSelector();
     }
     override protected function getTag():String{
-      return "sp-action-button";
+      return "div";
     }
 
     override public function set flavor(value:String):void{
