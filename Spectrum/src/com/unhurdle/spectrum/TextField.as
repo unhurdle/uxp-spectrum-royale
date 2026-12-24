@@ -228,6 +228,8 @@ package com.unhurdle.spectrum
           validIcon.setStyle('position','absolute');
           validIcon.setStyle("color","green");
         }
+        _div.style = {"overflow": "hidden","white-space": "nowrap", "padding-right": "42px"};
+        defaultDivDisplay = "block";
         COMPILE::JS{
           element.style.border = "0px";
         }
