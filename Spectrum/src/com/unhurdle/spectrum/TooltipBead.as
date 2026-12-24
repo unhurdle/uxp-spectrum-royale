@@ -2,6 +2,7 @@
 package com.unhurdle.spectrum
 {
 	import org.apache.royale.core.IBead;
+	import org.apache.royale.core.IParentIUIBase;
 	import org.apache.royale.core.IPopUpHost;
 	import org.apache.royale.core.IStrand;
 	import org.apache.royale.core.IUIBase;
@@ -11,6 +12,9 @@ package com.unhurdle.spectrum
 	import org.apache.royale.utils.PointUtils;
 	import org.apache.royale.utils.UIUtils;
 	import com.unhurdle.spectrum.Tooltip;
+	COMPILE::JS{
+		import org.apache.royale.core.WrappedHTMLElement;
+	}
 	
 	public class TooltipBead implements IBead
 	{
@@ -240,6 +244,13 @@ package com.unhurdle.spectrum
 			}
 			tt.setStyle("position","absolute");
 			tt.text = toolTip;
+			COMPILE::JS{
+				var label:WrappedHTMLElement = (tt.element as WrappedHTMLElement).firstChild as WrappedHTMLElement;
+				if(label){
+					var maxTooltipWidth:Number = Math.max(Math.min(126, (host.popUpParent as IParentIUIBase).width - 40), 1);
+					label.style.setProperty("max-width", maxTooltipWidth + "px");
+				}
+			}
 			if(_autoClose > 0){
                 closeTimeoutId = setTimeout(closeTooltip,_autoClose);
 			}
