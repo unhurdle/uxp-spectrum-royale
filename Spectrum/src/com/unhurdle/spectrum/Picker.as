@@ -220,7 +220,7 @@ package com.unhurdle.spectrum
 		private function setButtonText():void{
 			if(selectedIndex){
 				if(selectedIndex < 0 || dataProvider[selectedIndex].isDivider){
-					span.text = "";
+					span.text = _placeholder || "";
 				}else{
 					span.text = dataProvider[selectedIndex].text;
 					if(dataProvider[selectedIndex].imageIcon){
@@ -230,7 +230,7 @@ package com.unhurdle.spectrum
 					}
 				}
 			}else if(!selectedItem ||selectedItem.isDivider){
-				span.text = "";
+				span.text = _placeholder || "";
 			}else{
 				span.text = selectedItem.text;
 				var i:int = dataProvider.indexOf(selectedItem)
