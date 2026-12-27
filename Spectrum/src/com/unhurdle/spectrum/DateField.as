@@ -12,6 +12,15 @@ package com.unhurdle.spectrum
       super();
       // input.type = "date";
       // input.step = "1";
+      input.addEventListener("input", handleInput);
+    }
+
+    private function handleInput(ev:*):void
+    {
+      COMPILE::JS
+      {
+        ev.target.value = ev.target.value.replace(/[^0-9\/-]/g, "");
+      }
     }
 
     // private var _value:Date;
