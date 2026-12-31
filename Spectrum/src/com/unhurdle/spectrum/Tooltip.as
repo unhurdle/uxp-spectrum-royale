@@ -181,7 +181,7 @@ package com.unhurdle.spectrum
           case "right":
             tipSpan.selector = "#spectrum-tooltip-right-tip";
             COMPILE::JS{
-              element.style.marginRight = "10px";
+              element.style.marginLeft = "10px";
               element.style.marginTop = "0px";
               tipSpan.element.style.left = "-6px";
               if(_tipPosition == "center"){
